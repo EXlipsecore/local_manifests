@@ -1,16 +1,20 @@
 # ⚡ Instructions — Flash ROM on Aston & AstonC
 
-> 📦 **Note:** Firmware is included in the build.
+> 📦 **Note:** Firmware is included in all builds.
+>
+> 🧩 **GAPPS & VANILLA:** Flashing steps are the same for both. Always use the `*.img` files from the same folder as your ROM ZIP. Switching between GAPPS and VANILLA requires a Clean Flash.
+>
+> 🔒 **Root:** All builds are unrooted by default. See **Optional Root** at the bottom if you want root.
 
 ---
 
 ## 1️⃣ Method 1 — Clean Flash (Fastboot + Sideload)
 
-> ✅ No slot or firmware requirements. You can flash this over any ROM.
+> ✅ No slot or firmware requirements. Can be flashed over any ROM.
 
 **1.** 🔌 Reboot into bootloader mode.
 
-**2.** 💾 Flash the boot, init_boot, vendor_boot, dtbo, vbmeta, and recovery images.
+**2.** 💾 Flash the base images from your chosen (**GAPPS** or **VANILLA**) folder:
 
 ```bash
 fastboot flash boot boot.img
@@ -23,17 +27,35 @@ fastboot flash recovery recovery.img
 
 **3.** ♻️ Reboot into recovery.
 
-**4.** 📲 Put the recovery into sideload mode, then sideload the ROM ZIP.
+**4.** 📲 Put recovery into sideload mode, then sideload the ROM ZIP:
 
 ```bash
 adb sideload <ROM-file>.zip
 ```
 
-**5.** ❓ If recovery asks whether to install additional packages, select **No**, unless you plan to flash another package after the ROM.
+**5.** ❓ If recovery asks whether to install additional packages:
+- Select **No** for **GAPPS** or pure **VANILLA**.
+- Select **Yes** if you need to flash an additional ZIP for **VANILLA**.
 
 **6.** 🧹 Format data / factory reset.
 
 **7.** 🚀 Reboot to system.
+
+---
+
+## 🔄 Dirty Flash (Same Variant Update)
+
+> ⚠️ Only for **GAPPS → GAPPS** or **VANILLA → VANILLA**.
+
+**1.** ♻️ Reboot into recovery.
+
+**2.** 📲 Sideload (or flash in AERA / OrangeFox) the new ROM ZIP:
+
+```bash
+adb sideload <ROM-file>.zip
+```
+
+**3.** 🚀 Reboot to system *(do **not** format data)*.
 
 ---
 
@@ -56,7 +78,7 @@ fastboot reboot recovery
 
 **4.** 🧹 Format data.
 
-**5.** 📂 Sideload the ROM ZIP.
+**5.** 📂 Sideload the ROM ZIP:
 
 ```bash
 adb sideload <ROM-file>.zip
@@ -68,9 +90,9 @@ adb sideload <ROM-file>.zip
 
 ## 2️⃣ Method 2 — AERA Recovery
 
-> Use OrangeFox instead if AERA does not boot or displays a black screen.
+> Use OrangeFox instead if AERA does not boot or shows a black screen.
 
-**1.** 🛠️ Flash AERA Recovery.
+**1.** 🛠️ Flash AERA Recovery:
 
 ```bash
 fastboot flash recovery recovery.img
@@ -78,7 +100,7 @@ fastboot flash recovery recovery.img
 
 **2.** 📂 Reboot into recovery, select the ROM ZIP, then swipe to flash it.
 
-**3.** ♻️ After flashing completes, reboot back into recovery. AERA may not allow formatting immediately after the installation.
+**3.** ♻️ After flashing completes, reboot back into recovery. AERA may not allow formatting immediately after installation.
 
 **4.** 🧹 Format data / factory reset.
 
@@ -92,13 +114,13 @@ fastboot flash recovery recovery.img
 
 > Use OrangeFox only for custom ROMs. Do not flash stock firmware with this method.
 
-**1.** 🛠️ Flash OrangeFox.
+**1.** 🛠️ Flash OrangeFox:
 
 ```bash
 fastboot flash recovery recovery.img
 ```
 
-**2.** ♻️ Reboot into OrangeFox Recovery.
+**2.** ♻️ Reboot into OrangeFox Recovery:
 
 ```bash
 fastboot reboot recovery
@@ -106,7 +128,7 @@ fastboot reboot recovery
 
 **3.** 📂 In OrangeFox, tap **Files**, select the ROM ZIP, then swipe to flash it.
 
-**4.** ♻️ After the ROM finishes flashing, reboot back into recovery.
+**4.** ♻️ After flashing finishes, reboot back into recovery.
 
 **5.** 🧹 Select **Wipe → Format Data**, type `yes`, then confirm.
 
@@ -116,16 +138,35 @@ fastboot reboot recovery
 
 ## 4️⃣ Method 4 — Fastboot Firmware Flasher
 
-> Use **FastbootFirmwareFlasher v2.0.0.6 or newer** to flash stock firmware or a compatible custom ROM package. Use firmware made specifically for Aston / AstonC. This process will erase all data.
+> Use **FastbootFirmwareFlasher v2.0.0.6 or newer** to flash stock firmware or a compatible custom ROM package made specifically for Aston / AstonC. This will erase all data.
 
 **1.** 📥 Download Fastboot Firmware Flasher and the required stock firmware or custom ROM ZIP.
 
-**2.** 📦 Open Fastboot Firmware Flasher. Unpack the downloaded ZIP, then extract its `payload.bin` into image files.
+**2.** 📦 Open Fastboot Firmware Flasher, unpack the ZIP, and extract `payload.bin` into image files.
 
 **3.** 🔌 Boot the phone into bootloader mode and connect it to your PC.
 
-**4.** 🛠️ In Fastboot Firmware Flasher, select the unpacked firmware folder, then start the flash.
+**4.** 🛠️ Select the unpacked folder and start flashing.
 
-**5.** ⏳ Wait for flashing to finish. Do not disconnect the phone during the process.
+**5.** ⏳ Wait for flashing to finish without disconnecting the phone.
 
-**6.** 🚀 Reboot to system after the tool reports success.
+**6.** 🚀 Reboot to system once done.
+
+---
+
+## 🔑 Optional Root (KernelSU-Next + SUSFS v2.4.0)
+
+**1.** 🔌 Reboot into bootloader mode.
+
+**2.** ⚡ Flash `boot-ksunSUSFS.img` from the download folder:
+
+```bash
+fastboot flash boot boot-ksunSUSFS.img
+```
+
+**3.** 🚀 Reboot to system and install the **KSU-Next APK** from the release post.
+
+> 💡 **To remove root anytime:** reboot to bootloader and flash the unrooted `boot.img` from the download folder:
+> ```bash
+> fastboot flash boot boot.img
+> ```
