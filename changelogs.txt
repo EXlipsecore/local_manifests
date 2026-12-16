@@ -4,19 +4,19 @@
 
 ▸ 16/12/2026
 
-  -Upstreamed source to Infinity-X v4.3 (December 2026 Security Patch)
-  -Added Vanilla variant alongside GApps for both aston and astonc
-  -Shipped unrooted ROM ZIPs and base images by default; moved KernelSU-Next + SUSFS v2.4.0 to an optional boot-ksunSUSFS.img per release folder
-  -Fixed Bluetooth SIGSEGV and teardown races when toggling BT off with active ACL/AVRCP sessions
-  -Fixed stale active-device persistence causing ghost reconnects to offline devices on next BT enable
-  -Lowered A2DP/HFP connection timeout (30s -> 12s) to prevent prolonged "Connecting..." hangs and enabled AAC VBR
-  -Reworked SuperVOOC charging policy (up to 6.2A+ curve when enabled, 4.0A cool-down cap when disabled)
-  -Added live lockscreen/AOD charging wattage readout and aligned time-to-full calculation with AOSP step tracker
-  -Hardened LTPO ADFR DPMS/IRQ paths, fixed idle/AOD 1Hz refresh-rate overlay wakeups, and added SELinux label for panel refresh-rate node
-  -Updated display auto-brightness config (22-point AA551 curve, HBM/HDR hysteresis), SurfaceFlinger frame pacing, and disabled LiveDisplay Anti-Flicker in favor of native 1-Pulse PWM
-  -Enabled 120Hz default game frame-rate override with updated SM8550 thermal profile and WALT burst tuning
-  -Updated OnePlus Settings with live SKU-aware frosted banner (12R / Ace 3), real battery health readout, and Android 17 BroadcastReceiver compliance fixes
-  -Synced OPlusCamera/Gallery SP-HAL public libraries, refined haptics/UDFPS response, and fixed astonc model/BT identity with IR blaster enabled
+  - Upstreamed source to Infinity-X v4.3 (Android 17 · December 2026 Security Patch)
+  - Added Vanilla variant alongside GApps for both aston and astonc
+  - Shipped unrooted ROM ZIPs and base images by default; moved KernelSU-Next + SUSFS v2.4.0 to an optional boot-ksunSUSFS.img per release folder
+  - Fixed Bluetooth SIGSEGV and teardown races when toggling BT off with active ACL/AVRCP sessions
+  - Fixed stale active-device persistence causing ghost reconnects to offline devices on next BT enable
+  - Lowered A2DP/HFP connection timeout (30s -> 12s) to prevent prolonged "Connecting..." hangs and enabled AAC VBR
+  - Reworked SuperVOOC charging stack: aligned 23861/23801 fastchg thermal configs (removed stale 22851 fallback), wired power-ext-oplus screen-status hints, fixed horae SELinux & bcc_current permissions, and tuned cool-down policy (uncapped when enabled, 3.0A / ~27W standard cap when disabled, 1.5A night mode)
+  - Added rated SuperVOOC wattage label ("100W SuperVOOC Charging") with direct live A · W · V lockscreen/AOD readout and aligned time-to-full calculation with AOSP step tracker
+  - Switched to libperfmgr PowerHAL with GAME hint, updated SM8550 thermal/WALT tuning, dropped redundant msm_lmh_dcvs module, and enabled 120Hz default game frame-rate override
+  - Hardened LTPO ADFR DPMS/IRQ paths, fixed idle/AOD 1Hz refresh-rate overlay wakeups, added SELinux label for panel refresh-rate node, and improved doze/pickup/unplug & Wi-Fi overlays
+  - Updated display auto-brightness config (22-point AA551 curve, Fusion light sensor, HBM/HDR hysteresis), SurfaceFlinger frame pacing, and disabled LiveDisplay Anti-Flicker in favor of native 1-Pulse PWM
+  - Updated OnePlus Settings with live SKU-aware frosted banner (12R / Ace 3), real battery health readout, and Android 17 BroadcastReceiver compliance fixes
+  - Synced OPlusCamera/Gallery SP-HAL public libraries, refined haptics/UDFPS response, and fixed astonc model/BT identity with IR blaster enabled
 
 
 ▸ 07/11/2026
