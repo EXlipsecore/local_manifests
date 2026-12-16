@@ -188,8 +188,10 @@ fastboot reboot
 
 **3.** 🚀 Once booted, install the **KSU-Next APK** from the release post.
 
-> 💡 **To remove root anytime:** reboot to bootloader and flash the unrooted `boot.img` from the download folder:
-> ```bash
-> fastboot flash boot boot.img
-> fastboot reboot
-> ```
+### 🧹 Remove Root Anytime
+
+Reboot into bootloader mode and flash the unrooted `boot.img` (from the same ROM link / `img.zip`):
+
+```bash
+fastboot flash boot boot.img
+fastboot reboot
