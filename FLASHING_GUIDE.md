@@ -81,23 +81,30 @@ adb sideload <ROM-file>.zip
 
 ## 🛠️ Fix for Any Sideload Error
 
-**1.** 🔌 Reboot into bootloader mode and re-flash all base images from **Method 1, Step 2** (using images from the same folder as your ROM ZIP).
+**1.** ♻️ Reboot into recovery.
 
-**2.** ♻️ Reboot into recovery:
+**2.** ⚡ Enter fastbootd from the recovery menu, or run:
+
+```bash
+fastboot reboot fastboot
+fastboot wipe-super super_empty.img
+```
+
+**3.** 📲 Enter recovery from the menu, or run:
 
 ```bash
 fastboot reboot recovery
 ```
 
-**3.** 🧹 Format data / factory reset first.
+**4.** 🧹 Format data.
 
-**4.** 📂 Enter sideload mode (**Apply update → Apply from ADB**) and sideload the ROM ZIP:
+**5.** 📂 Sideload the ROM ZIP:
 
 ```bash
 adb sideload <ROM-file>.zip
 ```
 
-**5.** 🚀 Reboot to system.
+**6.** 🚀 Reboot to system.
 
 ---
 
