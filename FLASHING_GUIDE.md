@@ -2,7 +2,7 @@
 
 > 📦 **Note:** Firmware is included in all builds.
 >
-> 🧩 **GAPPS & VANILLA:** Flashing steps are the same for both. Always use the `*.img` files from the same folder as your ROM ZIP. Switching between GAPPS and VANILLA requires a Clean Flash.
+> 🧩 **GAPPS & VANILLA:** Flashing steps are the same for both. Always use the `*.img` files (or extract `img.zip`) from the same folder as your ROM ZIP. Switching between GAPPS and VANILLA requires a Clean Flash.
 >
 > 🔒 **Root:** All builds are unrooted by default. See **Optional Root** at the bottom if you want root.
 
@@ -14,20 +14,25 @@
 
 **1.** 🔌 Reboot into bootloader mode.
 
-**2.** 💾 Flash the base images from your chosen (**GAPPS** or **VANILLA**) folder:
+**2.** 💾 Extract `img.zip` (or use the individual `.img` files) from your chosen (**GAPPS** or **VANILLA**) folder and flash the base images:
 
 ```bash
 fastboot flash boot boot.img
 fastboot flash dtbo dtbo.img
 fastboot flash init_boot init_boot.img
 fastboot flash vbmeta vbmeta.img
+fastboot flash vbmeta_system vbmeta_system.img
 fastboot flash vendor_boot vendor_boot.img
 fastboot flash recovery recovery.img
 ```
 
-**3.** ♻️ Reboot into recovery.
+**3.** ♻️ Reboot into recovery:
 
-**4.** 📲 Put recovery into sideload mode, then sideload the ROM ZIP:
+```bash
+fastboot reboot recovery
+```
+
+**4.** 📲 Put recovery into sideload mode (**Apply update → Apply from ADB**), then sideload the ROM ZIP:
 
 ```bash
 adb sideload <ROM-file>.zip
@@ -35,7 +40,7 @@ adb sideload <ROM-file>.zip
 
 **5.** ❓ If recovery asks whether to install additional packages:
 - Select **No** for **GAPPS** or pure **VANILLA**.
-- Select **Yes** if you need to flash an additional ZIP for **VANILLA**.
+- Select **Yes** only if you need to flash an additional ZIP for **VANILLA**.
 
 **6.** 🧹 Format data / factory reset.
 
@@ -46,6 +51,18 @@ adb sideload <ROM-file>.zip
 ## 🔄 Dirty Flash (Same Variant Update)
 
 > ⚠️ Only for **GAPPS → GAPPS** or **VANILLA → VANILLA**.
+>
+> 🔁 **If you use root:** Updating restores the clean unrooted `boot.img`. Re-flash `boot-ksunSUSFS.img` afterward if you want root back.
+
+### Option A — Local Update (No PC Needed)
+
+**1.** 📥 Download the new ROM ZIP on your phone.
+
+**2.** ⚙️ Go to **Settings → System → System updates** → tap **⋮ (menu) → Local update** → select the ROM ZIP.
+
+**3.** ⏳ Wait for it to finish, then tap **Reboot** *(do **not** format data)*.
+
+### Option B — Recovery Sideload / Flash
 
 **1.** ♻️ Reboot into recovery.
 
@@ -57,52 +74,49 @@ adb sideload <ROM-file>.zip
 
 **3.** 🚀 Reboot to system *(do **not** format data)*.
 
+> 💡 **Facing any issues after Dirty Flash / Local Update?**
+> Run **Local update** (or flash the ROM ZIP), then **reboot into recovery → Format data / factory reset** and reboot. If it still fails to boot, do a full **Clean Flash** using Method 1.
+
 ---
 
 ## 🛠️ Fix for Any Sideload Error
 
-**1.** ♻️ Reboot into recovery.
+**1.** 🔌 Reboot into bootloader mode and re-flash all base images from **Method 1, Step 2** (using images from the same folder as your ROM ZIP).
 
-**2.** ⚡ Enter fastbootd from the recovery menu, or run:
-
-```bash
-fastboot reboot fastboot
-fastboot wipe-super super_empty.img
-```
-
-**3.** 📲 Enter recovery from the menu, or run:
+**2.** ♻️ Reboot into recovery:
 
 ```bash
 fastboot reboot recovery
 ```
 
-**4.** 🧹 Format data.
+**3.** 🧹 Format data / factory reset first.
 
-**5.** 📂 Sideload the ROM ZIP:
+**4.** 📂 Enter sideload mode (**Apply update → Apply from ADB**) and sideload the ROM ZIP:
 
 ```bash
 adb sideload <ROM-file>.zip
 ```
 
-**6.** 🚀 Reboot to system.
+**5.** 🚀 Reboot to system.
 
 ---
 
 ## 2️⃣ Method 2 — AERA Recovery
 
-> Use OrangeFox instead if AERA does not boot or shows a black screen.
+> Use OrangeFox or Method 1 instead if AERA does not boot or shows a black screen.
 
-**1.** 🛠️ Flash AERA Recovery:
+**1.** 🛠️ Reboot into bootloader and flash **AERA Recovery** (from the release post):
 
 ```bash
-fastboot flash recovery recovery.img
+fastboot flash recovery <aera-recovery>.img
+fastboot reboot recovery
 ```
 
-**2.** 📂 Reboot into recovery, select the ROM ZIP, then swipe to flash it.
+**2.** 📂 In AERA Recovery, select the ROM ZIP, then swipe to flash it.
 
 **3.** ♻️ After flashing completes, reboot back into recovery. AERA may not allow formatting immediately after installation.
 
-**4.** 🧹 Format data / factory reset.
+**4.** 🧹 Format data / factory reset *(skip this step if doing a Dirty Flash)*.
 
 > ⚠️ **Formatting may take two attempts.** If recovery restarts during formatting, wait for the menu to load, format data again, then reboot.
 
@@ -114,25 +128,20 @@ fastboot flash recovery recovery.img
 
 > Use OrangeFox only for custom ROMs. Do not flash stock firmware with this method.
 
-**1.** 🛠️ Flash OrangeFox:
+**1.** 🛠️ Reboot into bootloader and flash **OrangeFox Recovery**:
 
 ```bash
-fastboot flash recovery recovery.img
-```
-
-**2.** ♻️ Reboot into OrangeFox Recovery:
-
-```bash
+fastboot flash recovery <orangefox-recovery>.img
 fastboot reboot recovery
 ```
 
-**3.** 📂 In OrangeFox, tap **Files**, select the ROM ZIP, then swipe to flash it.
+**2.** 📂 In OrangeFox, tap **Files**, select the ROM ZIP, then swipe to flash it.
 
-**4.** ♻️ After flashing finishes, reboot back into recovery.
+**3.** ♻️ After flashing finishes, reboot back into recovery.
 
-**5.** 🧹 Select **Wipe → Format Data**, type `yes`, then confirm.
+**4.** 🧹 Select **Wipe → Format Data**, type `yes`, then confirm *(skip this step if doing a Dirty Flash)*.
 
-**6.** 🚀 Reboot to system.
+**5.** 🚀 Reboot to system.
 
 ---
 
@@ -162,11 +171,13 @@ fastboot reboot recovery
 
 ```bash
 fastboot flash boot boot-ksunSUSFS.img
+fastboot reboot
 ```
 
-**3.** 🚀 Reboot to system and install the **KSU-Next APK** from the release post.
+**3.** 🚀 Once booted, install the **KSU-Next APK** from the release post.
 
 > 💡 **To remove root anytime:** reboot to bootloader and flash the unrooted `boot.img` from the download folder:
 > ```bash
 > fastboot flash boot boot.img
+> fastboot reboot
 > ```
