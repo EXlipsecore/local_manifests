@@ -83,10 +83,15 @@ adb sideload <ROM-file>.zip
 
 **1.** ♻️ Reboot into recovery.
 
-**2.** ⚡ Enter fastbootd from the recovery menu, or run:
+**2.** ⚡ Enter fastbootd/fastboot from the recovery menu, or run:
 
 ```bash
-fastboot reboot fastboot
+# Enter fastbootd or bootloader
+fastboot reboot fastboot       # fastbootd
+# or
+fastboot reboot bootloader     # bootloader
+
+# Wipe super partition
 fastboot wipe-super super_empty.img
 ```
 
