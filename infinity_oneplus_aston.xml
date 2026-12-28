@@ -24,4 +24,7 @@
     <!-- Extras -->
     <project path="packages/apps/LunarisDolby" name="crdroidandroid/android_packages_apps_LunarisDolby" remote="github" revision="17.0" />
     <project path="packages/resources/apps" name="crdroidandroid/android_packages_resources_apps" remote="github" revision="17.0" />
+    <project path="vendor/oplus/camera" name="EXlipsecore/vendor_oplus_camera" remote="gitlab" revision="alpha-16.2" />
+    <project path="vendor/oneplus/fusion" name="alphadroid-project/vendor_oneplus_fusion" remote="gitlab" revision="alpha-16.2" />
 </manifest>
+
