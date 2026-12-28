@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <!-- Device trees -->
+    <project path="device/oneplus/aston" name="EXlipsecore/infinity-android_device_oneplus_aston" remote="github" revision="17" />
+    <project path="device/oneplus/astonc" name="EXlipsecore/infinity-android_device_oneplus_astonc" remote="github" revision="17" />
+    <project path="device/oneplus/sm8550-common" name="EXlipsecore/infinity-android_device_oneplus_sm8550-common" remote="github" revision="17" />
+
+    <!-- Kernel -->
+    <project path="kernel/oneplus/sm8550" name="EXlipsecore/infinity-android_kernel_oneplus_sm8550" remote="github" revision="17" />
+    <project path="kernel/oneplus/sm8550-devicetrees" name="EXlipsecore/infinity-android_kernel_oneplus_sm8550-devicetrees" remote="github" revision="17" />
+    <project path="kernel/oneplus/sm8550-modules" name="EXlipsecore/infinity-android_kernel_oneplus_sm8550-modules" remote="github" revision="17" />
+
+    <!-- Hardware -->
+    <project path="hardware/oplus" name="EXlipsecore/infinity-android_hardware_oplus" remote="github" revision="17" />
+    <project path="hardware/pixelworks/interfaces" name="LineageOS/android_hardware_pixelworks_interfaces" remote="github" revision="lineage-24.0" />
+
+    <!-- Vendor -->
+    <project path="vendor/oneplus/aston" name="TheMuppets/proprietary_vendor_oneplus_aston" remote="github" revision="lineage-24.0" />
+    <project path="vendor/oneplus/astonc" name="TheMuppets/proprietary_vendor_oneplus_astonc" remote="github" revision="lineage-24.0" />
+    <project path="vendor/oneplus/sm8550-common" name="TheMuppets/proprietary_vendor_oneplus_sm8550-common" remote="github" revision="lineage-24.0" />
+    <project path="vendor/oneplus/ir" name="alphadroid-project/vendor_oneplus_ir" remote="gitlab" revision="alpha-16.2" />
+    <project path="vendor/oneplus/dolby" name="crDroidAndroid/proprietary_vendor_oneplus_dolby" remote="gitlab" revision="17.0" />
+
+    <!-- Extras -->
+    <project path="packages/apps/LunarisDolby" name="crdroidandroid/android_packages_apps_LunarisDolby" remote="github" revision="17.0" />
+    <project path="packages/resources/apps" name="crdroidandroid/android_packages_resources_apps" remote="github" revision="17.0" />
+</manifest>
