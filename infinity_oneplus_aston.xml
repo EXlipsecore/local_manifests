@@ -15,7 +15,7 @@
     <project path="hardware/pixelworks/interfaces" name="LineageOS/android_hardware_pixelworks_interfaces" remote="github" revision="lineage-24.0" />
 
     <!-- Vendor -->
-    <project path="vendor/oneplus/aston" name="EXlipsecore/proprietary_vendor_oneplus_aston" remote="gitlab" revision="17" />
+    <project path="vendor/oneplus/aston" name="TheMuppets/proprietary_vendor_oneplus_aston" remote="github" revision="lineage-24.0" />
     <project path="vendor/oneplus/astonc" name="TheMuppets/proprietary_vendor_oneplus_astonc" remote="github" revision="lineage-24.0" />
     <project path="vendor/oneplus/sm8550-common" name="TheMuppets/proprietary_vendor_oneplus_sm8550-common" remote="github" revision="lineage-24.0" />
     <project path="vendor/oneplus/ir" name="alphadroid-project/vendor_oneplus_ir" remote="gitlab" revision="alpha-16.2" />
