@@ -1,37 +1,35 @@
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   CHANGELOGS  ·  Aston / AstonC
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+=======================================
+   CHANGELOGS - Aston / AstonC
+=======================================
 
-▸ 16/12/2026
+30/12/2026
+- Fixed SuperVOOC charging wattage readout and live Lockscreen/AOD updates
+- Fixed battery capacity reporting and tuned cool-down charging curve
+- Updated haptics with stock 809 waveforms and QTI vibrator fixes
+- Fixed LTPO refresh rate getting stuck at 60Hz/90Hz and improved SurfaceFlinger pacing
+- Updated OPlusCamera blobs for Android 17 and dropped duplicate Glimpse gallery
+- Fixed Dolby Atmos toggle and profile switching issues
+- Updated optional root boot.img to stable KernelSU-Next v3.4.2 + SUSFS v2.4.0
 
-  - Upstreamed source to Infinity-X v4.3 (Android 17 · December 2026 Security Patch)
-  - Added Vanilla variant alongside GApps for both aston and astonc
-  - Shipped unrooted ROM ZIPs and base images by default; moved KernelSU-Next + SUSFS v2.4.0 to an optional boot-ksunSUSFS.img per release folder
-  - Fixed Bluetooth SIGSEGV and teardown races when toggling BT off with active ACL/AVRCP sessions
-  - Fixed stale active-device persistence causing ghost reconnects to offline devices on next BT enable
-  - Lowered A2DP/HFP connection timeout (30s -> 12s) to prevent prolonged "Connecting..." hangs and enabled AAC VBR
-  - Reworked SuperVOOC charging stack: aligned 23861/23801 fastchg thermal configs (removed stale 22851 fallback), wired power-ext-oplus screen-status hints, fixed horae SELinux & bcc_current permissions, and tuned cool-down policy (uncapped when enabled, 3.0A / ~27W standard cap when disabled, 1.5A night mode)
-  - Added rated SuperVOOC wattage label ("100W SuperVOOC Charging") with direct live A · W · V lockscreen/AOD readout and aligned time-to-full calculation with AOSP step tracker
-  - Switched to libperfmgr PowerHAL with GAME hint, updated SM8550 thermal/WALT tuning, dropped redundant msm_lmh_dcvs module, and enabled 120Hz default game frame-rate override
-  - Hardened LTPO ADFR DPMS/IRQ paths, fixed idle/AOD 1Hz refresh-rate overlay wakeups, added SELinux label for panel refresh-rate node, and improved doze/pickup/unplug & Wi-Fi overlays
-  - Updated display auto-brightness config (22-point AA551 curve, Fusion light sensor, HBM/HDR hysteresis), SurfaceFlinger frame pacing, and disabled LiveDisplay Anti-Flicker in favor of native 1-Pulse PWM
-  - Updated OnePlus Settings with live SKU-aware frosted banner (12R / Ace 3), real battery health readout, and Android 17 BroadcastReceiver compliance fixes
-  - Synced OPlusCamera/Gallery SP-HAL public libraries, refined haptics/UDFPS response, and fixed astonc model/BT identity with IR blaster enabled
+16/12/2026
+- Upstreamed to Infinity-X v4.3 (Android 17, December security patch)
+- Added Vanilla variant alongside GApps for aston and astonc
+- Switched to unrooted builds by default with optional KSU-Next + SUSFS boot.img
+- Fixed Bluetooth toggle crashes, ghost reconnects, and A2DP connection hangs
+- Reworked SuperVOOC charging and thermal configs with live charging info
+- Switched to libperfmgr PowerHAL and enabled 120Hz default game refresh rate
+- Improved LTPO, auto-brightness (Fusion light sensor), and native 1-Pulse PWM
+- Updated OnePlus Settings, UDFPS response, and astonc IR blaster support
 
+07/11/2026
+- Upstreamed to Infinity-X v4.2
+- Added LHDCv5 Bluetooth audio support
+- Initial release for OnePlus Ace 3 (astonc)
 
-▸ 07/11/2026
-
-  -Source Upstreamed to 4.2
-  -Added LHDCv5 hi-res Bluetooth audio
-  -Initial release for OnePlus Ace 3 (astonc)
-
-
-
-▸ 02/11/2026
-
-  -Added OnePlus Camera and Gallery
-  -Added OnePlus Settings
-  -Added LTPO
-  -Added Dolby & Fixed latency issues
-  -Signed + user build
-  -Built-in root with KSU-Next + SUSFS
+02/11/2026
+- Added OnePlus Camera and Gallery
+- Added OnePlus Settings
+- Added LTPO support
+- Added Dolby Atmos and fixed audio latency
+- Signed user build
+- Built-in KSU-Next + SUSFS
